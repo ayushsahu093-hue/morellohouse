@@ -18,6 +18,8 @@ The application uses TypeScript, HTML, and CSS, with Vite producing the static p
 
 ## Live Demo
 
+
+Open  with https://morellohouse.netlify.app/ 
 Run the production build locally from the repository root to try the demo.
 
 ```sh
@@ -26,7 +28,7 @@ npm run build
 npm run preview
 ```
 
-Open [the local demo](http://localhost:4173) once Vite starts. Scroll through the story, open the product drawer, and add a gift-wrapped item to the bag to try the main interactions.
+ once Vite starts. Scroll through the story, open the product drawer, and add a gift-wrapped item to the bag to try the main interactions.
 
 ## Demo Scope
 
