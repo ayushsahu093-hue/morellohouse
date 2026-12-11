@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morello House — Chocolate &amp; Kirsch</title>
+    <meta
+      name="description"
+      content="A five-section interactive scroll story for Morello House featuring live WebGL2 chroma-keyed video of a handcrafted milk-chocolate kirsch cherry bar."
+    />
+    <meta property="og:title" content="Morello House — Chocolate &amp; Kirsch" />
+    <meta
+      property="og:description"
+      content="A five-section interactive scroll story for Morello House featuring live WebGL2 chroma-keyed video of a handcrafted milk-chocolate kirsch cherry bar."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/prata-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  </head>
+  <body>
+    <div id="spacer" aria-hidden="true"></div>
+
+    <div id="bgs" aria-hidden="true">
+      <div class="bg bg1"></div>
+      <div class="bg bg2"></div>
+      <div class="bg bg3"></div>
+      <div class="bg bg4"></div>
+    </div>
+
+    <div id="shadow" aria-hidden="true"></div>
+
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <main id="texts">
+      <!-- Section 1 -->
+      <section id="t1" class="t t-ink" style="--hov: #F2E8DA">
+        <h1 class="reveal">BREAK<br />THE<br />ORDINARY</h1>
+        <div class="copy reveal">
+          <p>
+            A hollow chocolate shell,<br />crafted to be broken.<br />Pure chocolate. Endless
+            possibility.
+          </p>
+          <a href="#" class="btn" data-pdp-chapter="shell">SHOP NOW</a>
+        </div>
+        <div class="dash reveal" aria-hidden="true">
+          <span class="on"></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button type="button" class="chev reveal" aria-label="Next section">
+          <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 2l12 15L2 32" />
+          </svg>
+        </button>
+        <a href="#" class="chat dark reveal" aria-label="Chat with Morello House">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"
+              fill="currentColor"
+            />
+            <circle cx="8" cy="11" r="1.2" fill="#2A0F0D" />
+            <circle cx="12" cy="11" r="1.2" fill="#2A0F0D" />
+            <circle cx="16" cy="11" r="1.2" fill="#2A0F0D" />
+          </svg>
+        </a>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="t2" class="t t-light" style="--hov: #8E2A2C">
+        <h1>RED AT<br />HEART</h1>
+        <div class="copy">
+          <p>
+            The same hollow shell, filled<br />with our signature kirsch cherry.<br />Bold flavour.
+            Real ingredients.
+          </p>
+          <a href="#" class="btn" data-pdp-chapter="kirsch">READ MORE</a>
+        </div>
+        <div class="dash" aria-hidden="true">
+          <span></span><span class="on"></span><span></span><span></span><span></span>
+        </div>
+        <button type="button" class="chev" aria-label="Next section">
+          <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 2l12 15L2 32" />
+          </svg>
+        </button>
+        <a href="#" class="chat light" aria-label="Chat with Morello House">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="t3" class="t t-ink" style="--hov: #F8F1E7">
+        <h1>CURLS<br />WITHIN</h1>
+        <div class="copy">
+          <p>
+            Every cherry tucked under<br />curls of dark chocolate.<br />Texture meets temptation.
+          </p>
+          <a href="#" class="btn filled" data-pdp-chapter="curls">READ MORE</a>
+        </div>
+        <div class="dash" aria-hidden="true">
+          <span></span><span></span><span class="on"></span><span></span><span></span>
+        </div>
+        <button type="button" class="chev" aria-label="Next section">
+          <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 2l12 15L2 32" />
+          </svg>
+        </button>
+        <a href="#" class="chat red" aria-label="Chat with Morello House">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+      </section>
+
+      <!-- Sections 4 & 5 -->
+      <section id="t4" class="t t-light" style="--hov: #1A0807">
+        <div id="g4" class="grp">
+          <h1>SEALED IN<br />CHOCOLATE</h1>
+          <div class="copy">
+            <p>
+              A lid of pure chocolate<br />closes over every layer.<br />Nothing escapes until you
+              break it.
+            </p>
+            <a href="#" class="btn" data-pdp-chapter="seal">READ MORE</a>
+          </div>
+          <div class="dash" aria-hidden="true">
+            <span></span><span></span><span></span><span class="on"></span><span></span>
+          </div>
+        </div>
+
+        <div id="g5" class="grp">
+          <h1 id="h5a">MADE TO<br />CRACK</h1>
+          <h1 id="h5b">CHERRY<br />INSIDE</h1>
+          <div class="copy">
+            <p>
+              Real cherry and kirsch,<br />wrapped in pure chocolate.<br />A little indulgence goes
+              a long way.
+            </p>
+            <a href="#" class="btn" data-pdp-chapter="ritual">READ MORE</a>
+          </div>
+          <div class="dash" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span class="on"></span>
+          </div>
+        </div>
+
+        <button type="button" class="chev" aria-label="Next section">
+          <svg viewBox="0 0 16 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 2l12 15L2 32" />
+          </svg>
+        </button>
+        <a href="#" class="chat light" aria-label="Chat with Morello House">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3.5c-5 0-9 3.3-9 7.5 0 2.3 1.2 4.3 3.1 5.7L5.4 20.5l4.3-2.3c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.5S17 3.5 12 3.5z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <nav id="nav" aria-label="Primary">
+      <button
+        type="button"
+        id="nav-burger-btn"
+        class="burger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mob-nav-drawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="nav-links nav-left">
+        <a href="/" data-nav-action="shop">Shop</a>
+        <a href="/" data-nav-action="cellar">Cellar</a>
+        <a href="/" data-nav-action="inside">Inside</a>
+        <a href="/" data-nav-action="story">Story</a>
+      </div>
+
+      <a href="/" id="nav-logo-link" class="logo" aria-label="Morello House — Chocolate &amp; Kirsch">
+        <span class="logo-main">MORELLO HOUSE</span>
+        <span class="logo-sub">CHOCOLATE &amp; KIRSCH</span>
+      </a>
+
+      <div class="nav-links nav-right">
+        <a href="/" data-nav-action="home">Home</a>
+        <a href="/" data-nav-action="gifts">Gifts</a>
+        <a href="/" data-nav-action="visit">Visit</a>
+      </div>
+
+      <div class="nav-icons">
+        <button
+          type="button"
+          id="nav-sound-btn"
+          class="nav-icon-btn"
+          aria-label="Mute sound"
+          aria-pressed="true"
+          title="Sound on"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" />
+            <path class="snd-wave" d="M15.5 8.8a4.5 4.5 0 010 6.4" />
+            <path class="snd-wave" d="M18.3 6.2a8 8 0 010 11.6" />
+            <line class="snd-mute" x1="15.5" y1="9.5" x2="20.5" y2="14.5" />
+            <line class="snd-mute" x1="20.5" y1="9.5" x2="15.5" y2="14.5" />
+          </svg>
+        </button>
+        <button type="button" id="nav-search-btn" class="nav-icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <line x1="15.1" y1="15.1" x2="21" y2="21" />
+          </svg>
+        </button>
+        <a href="#" id="nav-bag-btn" class="nav-bag-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8h14l-1 13H6z" />
+            <path d="M9 8V6a3 3 0 016 0v2" />
+          </svg>
+          <span id="nav-bag-count" class="nav-bag-count" hidden>0</span>
+        </a>
+      </div>
+
+      <span class="nav-rule nav-rule-l" aria-hidden="true"></span>
+      <span class="nav-rule nav-rule-r" aria-hidden="true"></span>
+    </nav>
+
+    <!-- Interactive Product Detail Popup Modal -->
+    <div id="pdp-modal" class="pdp-modal" aria-hidden="true">
+      <div id="pdp-backdrop" class="pdp-backdrop"></div>
+      <div class="pdp-dialog" role="dialog" aria-modal="true" aria-labelledby="pdp-title">
+        <button type="button" id="pdp-close" class="pdp-close" aria-label="Close product details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <div class="pdp-grid">
+          <div class="pdp-story">
+            <p class="pdp-kicker">
+              <span>Morello House</span>
+              <span aria-hidden="true">·</span>
+              <span>Small-Batch Edition</span>
+            </p>
+            <h2 id="pdp-title" class="pdp-title">THE MORELLO<br />KIRSCH BAR</h2>
+
+            <div class="pdp-tabs" role="tablist" aria-label="Craftsmanship chapters">
+              <button type="button" class="pdp-tab is-active" role="tab" aria-selected="true" data-tab="shell">Shell</button>
+              <button type="button" class="pdp-tab" role="tab" aria-selected="false" data-tab="kirsch">Kirsch</button>
+              <button type="button" class="pdp-tab" role="tab" aria-selected="false" data-tab="curls">Curls</button>
+              <button type="button" class="pdp-tab" role="tab" aria-selected="false" data-tab="seal">Seal</button>
+              <button type="button" class="pdp-tab" role="tab" aria-selected="false" data-tab="ritual">Ritual</button>
+            </div>
+
+            <div class="pdp-chapter">
+              <h3 id="pdp-chapter-heading" class="pdp-chapter-heading">Hollow Alpine Milk Shell</h3>
+              <p id="pdp-chapter-body" class="pdp-chapter-body">
+                Hand-cast in eight crisp squares from 38% alpine milk chocolate, tempered to a
+                clean snap that yields effortlessly to the cherry core beneath.
+              </p>
+            </div>
+
+            <dl class="pdp-specs">
+              <div class="pdp-spec">
+                <dt>Cocoa</dt>
+                <dd>38% Milk · 70% Curls</dd>
+              </div>
+              <div class="pdp-spec">
+                <dt>Filling</dt>
+                <dd>10 Morello Cherries</dd>
+              </div>
+              <div class="pdp-spec">
+                <dt>Spirit</dt>
+                <dd>Black Forest Kirsch</dd>
+              </div>
+              <div class="pdp-spec">
+                <dt>Serve At</dt>
+                <dd>18 °C on Cool Slate</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="pdp-order">
+            <div class="pdp-order-head">
+              <div>
+                <p class="pdp-order-label">Select Format</p>
+                <p class="pdp-order-sub">Tempered to order · Ships chilled</p>
+              </div>
+              <p id="pdp-unit-price" class="pdp-price">€18</p>
+            </div>
+
+            <div class="pdp-variants" role="radiogroup" aria-label="Pack format">
+              <button type="button" class="pdp-variant is-selected" role="radio" aria-checked="true" data-variant="single">
+                <span class="pdp-variant-main">
+                  <span class="pdp-variant-name">Single Bar</span>
+                  <span class="pdp-variant-meta">120 g · 8 squares</span>
+                </span>
+                <span class="pdp-variant-price">€18</span>
+              </button>
+              <button type="button" class="pdp-variant" role="radio" aria-checked="false" data-variant="duo">
+                <span class="pdp-variant-main">
+                  <span class="pdp-variant-name">Tasting Duo</span>
+                  <span class="pdp-variant-meta">2 × 120 g · Gift sleeve</span>
+                </span>
+                <span class="pdp-variant-price">€34</span>
+              </button>
+              <button type="button" class="pdp-variant" role="radio" aria-checked="false" data-variant="cellar">
+                <span class="pdp-variant-main">
+                  <span class="pdp-variant-name">Cellar Box</span>
+                  <span class="pdp-variant-meta">4 × 120 g · Linen box</span>
+                </span>
+                <span class="pdp-variant-price">€64</span>
+              </button>
+            </div>
+
+            <div class="pdp-gift-section">
+              <label class="pdp-gift-toggle-row" for="pdp-gift-wrap">
+                <span class="pdp-gift-toggle-copy">
+                  <span class="pdp-gift-toggle-title">Gift Box Wrapping</span>
+                  <span class="pdp-gift-toggle-sub">Crimson ribbon &amp; embossed sleeve · +€6</span>
+                </span>
+                <span class="pdp-switch">
+                  <input
+                    type="checkbox"
+                    id="pdp-gift-wrap"
+                    class="pdp-switch-input"
+                    role="switch"
+                    aria-checked="false"
+                  />
+                  <span class="pdp-switch-track" aria-hidden="true">
+                    <span class="pdp-switch-thumb"></span>
+                  </span>
+                </span>
+              </label>
+
+              <div class="pdp-gift-msg-wrap">
+                <div class="pdp-gift-msg-head">
+                  <label for="pdp-gift-msg" class="pdp-gift-msg-label">Gift Message (Optional)</label>
+                  <span id="pdp-gift-count" class="pdp-gift-count">0 / 160</span>
+                </div>
+                <textarea
+                  id="pdp-gift-msg"
+                  class="pdp-gift-msg"
+                  rows="2"
+                  maxlength="160"
+                  placeholder="Add a personal note printed on cream cotton card…"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="pdp-qty-row">
+              <span class="pdp-qty-label">Quantity</span>
+              <div class="pdp-stepper">
+                <button type="button" id="pdp-qty-dec" class="pdp-step-btn" aria-label="Decrease quantity">−</button>
+                <span id="pdp-qty-val" class="pdp-qty-val" aria-live="polite">1</span>
+                <button type="button" id="pdp-qty-inc" class="pdp-step-btn" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <button type="button" id="pdp-add-btn" class="pdp-add-btn">
+              ADD TO BAG — €18
+            </button>
+
+            <p id="pdp-feedback" class="pdp-feedback" role="status" aria-live="polite"></p>
+
+            <div id="pdp-bag-bar" class="pdp-bag-bar" hidden>
+              <div class="pdp-bag-info">
+                <span id="pdp-bag-summary" class="pdp-bag-summary">1 item in bag</span>
+                <span id="pdp-bag-subtotal" class="pdp-bag-subtotal">€18</span>
+              </div>
+              <div class="pdp-bag-actions">
+                <button type="button" id="pdp-bag-view" class="pdp-text-btn">View Bag</button>
+                <button type="button" id="pdp-bag-continue" class="pdp-text-btn">Continue</button>
+              </div>
+            </div>
+
+            <p class="pdp-footnote">
+              Contains milk, soy lecithin, and trace kirsch (4.2% vol.). Store cool and dry.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-Out Shopping Bag Drawer -->
+    <div id="bag-drawer" class="bag-drawer" aria-hidden="true">
+      <div id="bag-backdrop" class="bag-backdrop"></div>
+      <aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+        <header class="bag-header">
+          <div class="bag-header-title">
+            <h2 id="bag-title" class="bag-title">YOUR BAG</h2>
+            <span id="bag-header-count" class="bag-header-count">0 items</span>
+          </div>
+          <button type="button" id="bag-close" class="bag-close" aria-label="Close shopping bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="bag-body">
+          <div id="bag-empty" class="bag-empty">
+            <p class="bag-empty-kicker">Morello House · Small-Batch</p>
+            <h3 class="bag-empty-heading">Your bag is empty</h3>
+            <p class="bag-empty-copy">
+              Select a Single Bar, Tasting Duo, or Cellar Box tempered to order with Black Forest
+              kirsch cherries.
+            </p>
+            <button type="button" id="bag-shop-btn" class="bag-primary-btn">SHOP THE BAR</button>
+          </div>
+
+          <ul id="bag-items" class="bag-items" hidden></ul>
+
+          <div id="bag-confirmed" class="bag-confirmed" hidden>
+            <p class="bag-empty-kicker">Chilled Dispatch Reserved</p>
+            <h3 id="bag-order-num" class="bag-confirmed-heading">Order #MH-1042 Confirmed</h3>
+            <p id="bag-confirmed-copy" class="bag-empty-copy">
+              Your handcrafted Morello Kirsch bars are queued for tempering and chilled dispatch.
+            </p>
+            <button type="button" id="bag-done-btn" class="bag-primary-btn">CONTINUE STORY</button>
+          </div>
+        </div>
+
+        <footer id="bag-footer" class="bag-footer" hidden>
+          <p id="bag-delivery-note" class="bag-delivery-note">
+            Chilled courier · Complimentary over €60
+          </p>
+          <div class="bag-subtotal-row">
+            <span>Subtotal</span>
+            <span id="bag-subtotal" class="bag-subtotal-val">€0</span>
+          </div>
+          <button type="button" id="bag-checkout-btn" class="bag-primary-btn">
+            PLACE ORDER — €0
+          </button>
+          <div class="bag-footer-links">
+            <button type="button" id="bag-add-more" class="pdp-text-btn">Add another box</button>
+            <button type="button" id="bag-clear-btn" class="pdp-text-btn">Clear bag</button>
+          </div>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- Mobile Navigation Slide-Out Drawer -->
+    <div id="mob-nav-drawer" class="mob-nav-drawer" aria-hidden="true">
+      <div id="mob-nav-backdrop" class="bag-backdrop"></div>
+      <aside class="mob-nav-panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <header class="bag-header">
+          <div class="bag-header-title">
+            <h2 class="bag-title">MORELLO HOUSE</h2>
+          </div>
+          <button type="button" id="mob-nav-close" class="bag-close" aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </header>
+
+        <nav class="mob-nav-list" aria-label="Mobile menu">
+          <a href="/" class="mob-nav-link" data-nav-action="home">
+            <span class="mob-nav-index">01</span>
+            <span>Home · The Shell</span>
+          </a>
+          <a href="/" class="mob-nav-link" data-nav-action="cellar">
+            <span class="mob-nav-index">02</span>
+            <span>Cellar · Kirsch Cherry</span>
+          </a>
+          <a href="/" class="mob-nav-link" data-nav-action="story">
+            <span class="mob-nav-index">03</span>
+            <span>Story · Dark Curls</span>
+          </a>
+          <a href="/" class="mob-nav-link" data-nav-action="inside">
+            <span class="mob-nav-index">04</span>
+            <span>Inside · Cherry Crack</span>
+          </a>
+          <a href="/" class="mob-nav-link" data-nav-action="shop">
+            <span class="mob-nav-index">05</span>
+            <span>Shop · Order Boxes</span>
+          </a>
+          <a href="/" class="mob-nav-link" data-nav-action="gifts">
+            <span class="mob-nav-index">06</span>
+            <span>Gifts · Ribbon &amp; Note</span>
+          </a>
+          <a href="/" class="mob-nav-link" data-nav-action="visit">
+            <span class="mob-nav-index">07</span>
+            <span>Visit · Basel Atelier</span>
+          </a>
+        </nav>
+
+        <footer class="mob-nav-footer">
+          <button type="button" id="mob-nav-search" class="pdp-text-btn">Search catalogue</button>
+          <button type="button" id="mob-nav-sound" class="pdp-text-btn" aria-pressed="true">Sound: On</button>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- Live Search & Quick-Jump Overlay -->
+    <div id="search-modal" class="nav-modal" aria-hidden="true">
+      <div id="search-backdrop" class="pdp-backdrop"></div>
+      <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search Morello House">
+        <div class="search-bar-row">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <line x1="15.1" y1="15.1" x2="21" y2="21" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search bars, chapters, kirsch cellar, gifting, or atelier…"
+            autocomplete="off"
+          />
+          <button type="button" id="search-close" class="bag-close" aria-label="Close search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <ul id="search-results" class="search-results"></ul>
+        <p id="search-empty" class="search-empty" hidden>
+          No matching formats or story chapters found. Try searching for “kirsch”, “duo”, or “atelier”.
+        </p>
+      </div>
+    </div>
+
+    <!-- Visit Atelier & Tasting Room Modal -->
+    <div id="visit-modal" class="nav-modal" aria-hidden="true">
+      <div id="visit-backdrop" class="pdp-backdrop"></div>
+      <div class="visit-dialog" role="dialog" aria-modal="true" aria-labelledby="visit-title">
+        <button type="button" id="visit-close" class="pdp-close" aria-label="Close atelier details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <div class="visit-grid">
+          <div class="visit-info">
+            <p class="pdp-kicker">
+              <span>Atelier &amp; Cellar</span>
+              <span aria-hidden="true">·</span>
+              <span>Basel</span>
+            </p>
+            <h2 id="visit-title" class="pdp-title">VISIT MORELLO<br />HOUSE</h2>
+            <p class="visit-copy">
+              Step into our tempering kitchen and kirsch cellar to taste warm cherry infusions
+              straight from the copper kettle, paired with single-origin dark curls.
+            </p>
+            <dl class="pdp-specs">
+              <div class="pdp-spec">
+                <dt>Address</dt>
+                <dd>Rue des Cerisiers 14, Basel</dd>
+              </div>
+              <div class="pdp-spec">
+                <dt>Hours</dt>
+                <dd>Tue–Sun · 10:00–19:00</dd>
+              </div>
+              <div class="pdp-spec">
+                <dt>Tastings</dt>
+                <dd>Guided · 45 min · Complimentary</dd>
+              </div>
+              <div class="pdp-spec">
+                <dt>Concierge</dt>
+                <dd>atelier@morellohouse.ch</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="visit-booking">
+            <p class="pdp-order-label">Reserve a Cellar Tasting</p>
+            <p class="pdp-order-sub">Small-group seating around the slate counter</p>
+
+            <div class="visit-slots" role="radiogroup" aria-label="Tasting time slot">
+              <button type="button" class="visit-slot is-selected" role="radio" aria-checked="true" data-visit-slot="Fri · 17:30">
+                <span>Fri · 17:30</span>
+                <span class="visit-slot-meta">4 seats left</span>
+              </button>
+              <button type="button" class="visit-slot" role="radio" aria-checked="false" data-visit-slot="Sat · 14:00">
+                <span>Sat · 14:00</span>
+                <span class="visit-slot-meta">6 seats left</span>
+              </button>
+              <button type="button" class="visit-slot" role="radio" aria-checked="false" data-visit-slot="Sun · 15:30">
+                <span>Sun · 15:30</span>
+                <span class="visit-slot-meta">2 seats left</span>
+              </button>
+            </div>
+
+            <div class="visit-guests-row">
+              <label for="visit-guests" class="pdp-qty-label">Guests</label>
+              <select id="visit-guests" class="visit-select">
+                <option value="1 guest">1 guest</option>
+                <option value="2 guests" selected>2 guests</option>
+                <option value="3 guests">3 guests</option>
+                <option value="4 guests">4 guests</option>
+              </select>
+            </div>
+
+            <button type="button" id="visit-reserve-btn" class="pdp-add-btn">
+              RESERVE TASTING
+            </button>
+            <p id="visit-confirm" class="pdp-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Morello House — Chocolate & Kirsch",
+  "description": "A five-section interactive scroll story for Morello House featuring live WebGL2 chroma-keyed video of a handcrafted milk-chocolate kirsch cherry bar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
